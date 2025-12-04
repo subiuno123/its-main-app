@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module';
 import { CourseModule } from './course_management/course.module';
+import { AssessmentSessionModule } from './assessment_session/assessment-session.module';
 // ... other modules
 
 @Module({
@@ -28,6 +29,7 @@ import { CourseModule } from './course_management/course.module';
     }),
     AuthModule,
     CourseModule,
+    AssessmentSessionModule,
     // ...
   ],
 })
