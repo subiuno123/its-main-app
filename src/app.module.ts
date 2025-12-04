@@ -5,6 +5,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { CourseModule } from './course_management/modules/course.module';
+import { AssessmentSessionModule } from './assessment_session/assessment-session.module';
 // ... other modules
 
 @Module({
@@ -21,17 +22,19 @@ import { CourseModule } from './course_management/modules/course.module';
         database: configService.get<string>('DB_NAME', 'its_db'),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
         synchronize: true, // Set to false in production
-        ssl: {
-          rejectUnauthorized: false, // For development; set to true in production with CA cert
-        },
+        ssl: false,
+        // ssl: {
+        //   rejectUnauthorized: false, // For development; set to true in production with CA cert
+        // },
       }),
       inject: [ConfigService],
     }),
     AuthModule,
     CourseModule,
+    AssessmentSessionModule,
     // ...
   ],
-  controllers: [AppController],    
+  controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {}
